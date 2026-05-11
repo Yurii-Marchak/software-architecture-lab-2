@@ -1,0 +1,45 @@
+<div id="orderModal" style="display:none; position:fixed; top:20%; left:30%; background:white; padding:20px; border:2px solid black; z-index:100; width: 400px;">
+    <h3 id="modalBikeName">Оформлення замовлення</h3>
+    <input type="hidden" id="modalBikeId">
+    
+    <label>Email:</label><br>
+    <input type="text" id="modalEmail" style="width: 100%;"><br><br>
+    
+    <label>Пароль (надісланий на пошту):</label><br>
+    <input type="password" id="modalPassword" style="width: 100%;"><br><br>
+    
+    <label>Кількість:</label><br>
+    <input type="number" id="modalQty" value="1" min="1" style="width: 100%;"><br><br>
+    
+    <button onclick="submitOrder()">Завершити замовлення</button>
+    <button onclick="closeModal()">Скасувати</button>
+</div>
+
+<script>
+    function openModal(bikeId, bikeName) {
+        document.getElementById('modalBikeId').value = bikeId;
+        document.getElementById('modalBikeName').innerText = "Замовлення: " + bikeName;
+        document.getElementById('orderModal').style.display = 'block';
+    }
+
+    function closeModal() {
+        document.getElementById('orderModal').style.display = 'none';
+    }
+
+    async function submitOrder() {
+        const data = {
+            bike_id: document.getElementById('modalBikeId').value,
+            email: document.getElementById('modalEmail').value,
+            password: document.getElementById('modalPassword').value,
+            quantity: parseInt(document.getElementById('modalQty').value)
+        };
+        
+        const res = await fetch('/order', {
+            method: 'POST', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        alert(result.message);
+        if(result.success) closeModal();
+    }
+</script>

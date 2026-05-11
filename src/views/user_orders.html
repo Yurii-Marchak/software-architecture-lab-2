@@ -1,0 +1,26 @@
+<div class="auth-section">
+    <h3>Пошук моїх замовлень</h3>
+    <div>
+        <input type="text" id="search_email" placeholder="Email"><br><br>
+        <input type="password" id="search_pass" placeholder="Пароль"><br><br>
+        <button onclick="searchOrders()">Знайти</button>
+    </div>
+    <pre id="orders_result" style="max-height: 200px; overflow-y: auto; background: #eee; margin-top: 10px;"></pre>
+</div>
+
+<script>
+    async function searchOrders() {
+        const email = document.getElementById('search_email').value;
+        const password = document.getElementById('search_pass').value;
+        const res = await fetch('/my_orders', {
+            method: 'POST', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({email, password})
+        });
+        const result = await res.json();
+        if(result.success) {
+            document.getElementById('orders_result').innerText = JSON.stringify(result.orders, null, 2);
+        } else {
+            alert(result.message);
+        }
+    }
+</script>
